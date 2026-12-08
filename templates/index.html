@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Vending Machine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">▣</div>
+      <div><h1>SMART VENDING MACHINE</h1><p>SMART · FAST · CONVENIENT</p></div>
+    </div>
+    <div class="machine-status"><span class="dot"></span> MACHINE ONLINE <small id="clock"></small></div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog">
+      <div class="section-heading">
+        <div><h2>Choose Your Products</h2><p>Select your favourite snacks and drinks</p></div>
+        <span class="stock-tag">● All products available</span>
+      </div>
+      <div class="product-grid">
+        {% for p in products %}
+        <article class="product-card">
+          <div class="product-emoji">{{ p.emoji }}</div>
+          <span class="category">{{ p.category }}</span>
+          <h3>{{ p.name }}</h3>
+          <div class="price">₹{{ p.price }}</div>
+          <button class="add-btn" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-emoji="{{ p.emoji }}">＋ Add to cart</button>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="cart-panel">
+      <div class="cart-title"><div><h2>🛒 Your Cart</h2><p id="item-count">0 items</p></div><button id="clear-cart" class="clear-btn">Clear</button></div>
+      <div id="cart-items" class="cart-items">
+        <div class="empty-cart"><span>🛍️</span><strong>Your cart is empty</strong><p>Add products to get started</p></div>
+      </div>
+      <div class="cart-summary">
+        <div class="total-row"><span>Total amount</span><strong id="total">₹0</strong></div>
+        <p class="payment-label">Select payment method</p>
+        <div class="payment-options">
+          <button class="payment active" data-method="UPI">UPI</button>
+          <button class="payment" data-method="QR">QR</button>
+          <button class="payment" data-method="CARD">Card</button>
+          <button class="payment" data-method="CASH">Cash</button>
+        </div>
+        <button id="checkout" class="checkout-btn">Proceed to payment <span>→</span></button>
+        <p class="demo-note">Demo interface · No real payment is processed</p>
+      </div>
+    </aside>
+  </main>
+  <footer>HOME <span>·</span> ORDER HISTORY <span>·</span> HELP <span class="footer-right">Touchscreen vending interface</span></footer>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
